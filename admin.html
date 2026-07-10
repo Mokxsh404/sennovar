@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sennovar Shop | Admin Orders Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+
+  <header>
+    <a href="index.html" class="logo">sennovar<span>.admin</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Back to Store</a>
+      <button id="btn-logout" class="btn-secondary" style="display: none; padding: 0.5rem 1.2rem; font-size: 0.85rem; cursor: pointer;">Logout</button>
+    </nav>
+  </header>
+
+  <div class="admin-login-container" id="login-container">
+    <div class="login-card">
+      <h2>Admin Login</h2>
+      <p>Enter credentials to access customer orders dashboard.</p>
+      <form id="login-form">
+        <div class="form-group" style="text-align: left;">
+          <label for="username">Username</label>
+          <input type="text" id="username" class="form-control" placeholder="E.g. admin" required>
+        </div>
+        <div class="form-group" style="text-align: left; margin-bottom: 2rem;">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 0.9rem;">
+          Access Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <main class="admin-dashboard" id="dashboard-content" style="display: none;">
+    <div class="dashboard-header">
+      <div>
+        <h1>Orders Dashboard</h1>
+        <p style="color: var(--text-muted);">Manage incoming custom clothing orders and print details.</p>
+      </div>
+      <div style="display: flex; gap: 0.8rem;">
+        <div style="position: relative; display: inline-block;">
+          <button class="btn-secondary" id="btn-export-orders" style="position: relative;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 18px; height: 18px; display: inline; margin-right: 5px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            Export
+            <span style="margin-left: 5px; font-size: 0.75rem;">▼</span>
+          </button>
+          <div id="export-menu" class="export-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; min-width: 180px; margin-top: 5px;">
+            <button class="export-menu-item" id="btn-export-json" style="display: block; width: 100%; text-align: left; padding: 0.75rem 1rem; border: none; background: none; cursor: pointer; font-size: 0.9rem; transition: background 0.2s;">
+              📄 Export as JSON
+            </button>
+            <button class="export-menu-item" id="btn-export-pdf" style="display: block; width: 100%; text-align: left; padding: 0.75rem 1rem; border: none; background: none; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; border-top: 1px solid var(--border-color);">
+              📕 Export as PDF
+            </button>
+          </div>
+        </div>
+        <button class="btn-secondary" id="btn-reset-db" style="border-color: #ff476e; color: #ff476e;">
+          Clear All
+        </button>
+      </div>
+      <style>
+        .export-dropdown:hover .export-menu-item {
+          background: var(--primary-light);
+        }
+        .export-menu-item:hover {
+          background: var(--primary-light) !important;
+        }
+      </style>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+          </svg>
+        </div>
+        <div class="stat-info">
+          <h3>Total Orders</h3>
+          <p id="stat-total-orders">0</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #FFF3CD; color: #856404;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="stat-info">
+          <h3>Pending</h3>
+          <p id="stat-pending-orders">0</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: #D4EDDA; color: #155724;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="stat-info">
+          <h3>Completed</h3>
+          <p id="stat-completed-orders">0</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--primary-light); color: var(--primary-dark);">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.22.058a7.07 7.07 0 005.562-1.225M9 10.182V9.09c0-1.129.83-2.079 1.954-2.164a7.07 7.07 0 015.021 1.248" />
+          </svg>
+        </div>
+        <div class="stat-info">
+          <h3>Total Revenue</h3>
+          <p id="stat-total-revenue">₹0</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="orders-card">
+      <div class="orders-card-header">
+        <h2>Order Logs</h2>
+        <div class="search-filter-box">
+          <input type="text" id="order-search" class="form-control" placeholder="Search by name, email or ID..." style="width: 260px; padding: 0.5rem 1rem;">
+          <select id="status-filter" class="form-control" style="width: 150px; padding: 0.5rem 1rem;">
+            <option value="ALL">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="orders-table" id="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Items/Specs</th>
+              <th>Total Cost</th>
+              <th>Status</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orders-list-body">
+            </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="order-detail-modal">
+    <div class="modal-backdrop" id="modal-detail-backdrop"></div>
+    <div class="modal-content" style="max-width: 850px;">
+      <div class="modal-header">
+        <h3 id="detail-modal-title">Order Details: SEN-XXXXXX</h3>
+        <button class="modal-close" id="btn-close-detail">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-order-detail-grid">
+          
+          <div class="detail-info-pane">
+            <h4>Customer Info</h4>
+            <div class="detail-row">
+              <div class="detail-label">Name:</div>
+              <div class="detail-value" id="detail-cust-name">-</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Email:</div>
+              <div class="detail-value" id="detail-cust-email">-</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Phone:</div>
+              <div class="detail-value" id="detail-cust-phone">-</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Address:</div>
+              <div class="detail-value" id="detail-cust-address">-</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Postal Code:</div>
+              <div class="detail-value" id="detail-cust-postal">-</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Date:</div>
+              <div class="detail-value" id="detail-order-date">-</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Payment Mode:</div>
+              <div class="detail-value" id="detail-payment-method" style="font-weight:700; color:var(--primary-dark);">-</div>
+            </div>
+            
+            <h4 style="margin-top: 1.5rem;">Order Items</h4>
+            <div id="detail-items-list" style="max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 8px; background: rgba(255,255,255,0.5);">
+            </div>
+            <div class="detail-row" style="margin-top: 0.8rem;">
+              <div class="detail-label">Notes:</div>
+              <div class="detail-value" id="detail-cust-notes" style="font-style: italic;">None</div>
+            </div>
+
+            <h4 style="margin-top: 1.5rem;">Production Files</h4>
+            <div class="admin-raw-links">
+              <a href="#" id="link-download-front" class="btn-secondary admin-raw-link-btn" download="front_design.png" style="display: none;">
+                Download Front Artwork (PNG)
+              </a>
+              <a href="#" id="link-download-back" class="btn-secondary admin-raw-link-btn" download="back_design.png" style="display: none;">
+                Download Back Artwork (PNG)
+              </a>
+              <span id="no-artwork-notice" style="color: var(--text-muted); font-size: 0.85rem; font-style: italic; display: none;">No custom prints uploaded for this order (catalog item order).</span>
+            </div>
+          </div>
+
+          <div class="detail-info-pane">
+            <h4>Print Position Mockup</h4>
+            <div class="admin-tshirt-previews">
+              
