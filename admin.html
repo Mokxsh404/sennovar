@@ -220,4 +220,124 @@
           <div class="detail-info-pane">
             <h4>Print Position Mockup</h4>
             <div class="admin-tshirt-previews">
-              
+              <div class="admin-preview-box">
+                <p>Front side</p>
+                <div class="product-stage" style="max-width: 100%;">
+                  <div class="tshirt-mockup-wrapper">
+                    <!-- Definitions -->
+                    <svg style="position: absolute; width: 0; height: 0;">
+                      <defs>
+                        <linearGradient id="body-shading-admin" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="rgba(255,255,255,0.4)" />
+                          <stop offset="35%" stop-color="rgba(240,240,240,0.15)" />
+                          <stop offset="70%" stop-color="rgba(120,120,120,0.08)" />
+                          <stop offset="100%" stop-color="rgba(0,0,0,0.18)" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <!-- Front SVG -->
+                    <svg id="admin-mockup-front-svg" viewBox="110 170 200 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                      <!-- Drop shadow behind the shirt -->
+                      <path d="M 110 510 Q 210 520, 310 510 C 310 400, 310 300, 310 200 Q 345 185, 380 170 C 360 145, 340 120, 320 95 C 300 90, 280 85, 260 80 C 240 110, 180 110, 160 80 C 140 85, 120 90, 100 95 C 80 120, 60 145, 40 170 Q 75 185, 110 200 C 110 300, 110 400, 110 510 Z" fill="rgba(0,0,0,0.05)" filter="blur(5px)" transform="translate(0, 4)" />
+                      
+                      <!-- Main Torso Body -->
+                      <path class="shirt-base body-path" d="M 160 80 C 140 85, 120 90, 100 95 C 103 130, 107 165, 110 200 C 110 300, 110 400, 110 510 Q 210 520, 310 510 C 310 400, 310 300, 310 200 C 313 165, 317 130, 320 95 C 300 90, 280 85, 260 80 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                      
+                      <!-- Half Sleeves (Short) -->
+                      <g class="half-sleeves-group">
+                        <path class="shirt-base left-sleeve-path" d="M 100 95 C 80 120, 60 145, 40 170 Q 75 185, 110 200 C 107 165, 103 130, 100 95 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                        <path class="shirt-base right-sleeve-path" d="M 320 95 C 340 120, 360 145, 380 170 Q 345 185, 310 200 C 313 165, 317 130, 320 95 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                        <!-- Left & Right Sleeve Hem Stitching -->
+                        <path d="M 43 166 Q 75 180, 107 194" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                        <path d="M 377 166 Q 345 180, 313 194" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                      </g>
+                      <!-- Full Sleeves (Long) -->
+                      <g class="full-sleeves-group" style="display:none;">
+                        <path class="shirt-base left-long-sleeve-path" d="M 100 95 C 80 150, 60 250, 70 420 L 90 420 C 80 280, 100 240, 110 200 C 107 165, 103 130, 100 95 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                        <path class="shirt-base right-long-sleeve-path" d="M 320 95 C 340 150, 360 250, 350 420 L 330 420 C 340 280, 320 240, 310 200 C 313 165, 317 130, 320 95 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                        <!-- Wrist Hem Stitching -->
+                        <path d="M 70 415 L 90 415" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                        <path d="M 350 415 L 330 415" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                      </g>
+                      <!-- Crewneck Collar Band -->
+                      <path class="shirt-base collar-base-path" d="M 160 80 C 180 110, 240 110, 260 80 C 257 81, 163 81, 160 80 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                      <path d="M 160 80 C 180 110, 240 110, 260 80 C 257 81, 163 81, 160 80 Z" fill="rgba(0,0,0,0.04)" />
+                      <path d="M 160 80 C 180 110, 240 110, 260 80" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1.5" />
+                      <!-- Inner Neck Hole -->
+                      <path d="M 160 80 C 180 65, 240 65, 260 80 C 240 88, 180 88, 160 80 Z" fill="#1b191a" />
+                      <!-- Bottom Hem Stitching -->
+                      <path d="M 112 502 Q 210 512, 308 502" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                      <path d="M 112 506 Q 210 516, 308 506" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                      <!-- Wrinkles -->
+                      <path d="M 115 210 Q 150 225, 175 220" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="3.5" />
+                      <path d="M 305 210 Q 270 225, 245 220" fill="none" stroke="rgba(0,0,0,0.04)" stroke-width="3.5" />
+                      <!-- Shading overlay -->
+                      <path d="M 160 80 C 140 85, 120 90, 100 95 C 103 130, 107 165, 110 200 C 110 300, 110 400, 110 510 Q 210 520, 310 510 C 310 400, 310 300, 310 200 C 313 165, 317 130, 320 95 C 300 90, 280 85, 260 80 Z" fill="url(#body-shading-admin)" style="mix-blend-mode: multiply; pointer-events: none;" />
+                    </svg>
+                  </div>
+                  <div class="design-canvas-container" style="cursor: default; top:18%; left:30%; width:40%; height:42%;">
+                    <canvas id="admin-canvas-front" style="width: 100%; height: 100%; display: block;"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-preview-box">
+                <p>Back side</p>
+                <div class="product-stage" style="max-width: 100%;">
+                  <div class="tshirt-mockup-wrapper">
+                    <!-- Back SVG -->
+                    <svg id="admin-mockup-back-svg" viewBox="110 170 200 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                      <!-- Drop shadow behind the shirt -->
+                      <path d="M 110 510 Q 210 520, 310 510 C 310 400, 310 300, 310 200 Q 345 185, 380 170 C 360 145, 340 120, 320 95 C 300 90, 280 85, 260 80 C 240 110, 180 110, 160 80 C 140 85, 120 90, 100 95 C 80 120, 60 145, 40 170 Q 75 185, 110 200 C 110 300, 110 400, 110 510 Z" fill="rgba(0,0,0,0.05)" filter="blur(5px)" transform="translate(0, 4)" />
+                      
+                      <!-- Main Torso Body -->
+                      <path class="shirt-base body-path" d="M 160 80 C 140 85, 120 90, 100 95 C 103 130, 107 165, 110 200 C 110 300, 110 400, 110 510 Q 210 520, 310 510 C 310 400, 310 300, 310 200 C 313 165, 317 130, 320 95 C 300 90, 280 85, 260 80 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                      
+                      <!-- Half Sleeves (Short) -->
+                      <g class="half-sleeves-group">
+                        <path class="shirt-base left-sleeve-path" d="M 100 95 C 80 120, 60 145, 40 170 Q 75 185, 110 200 C 107 165, 103 130, 100 95 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                        <path class="shirt-base right-sleeve-path" d="M 320 95 C 340 120, 360 145, 380 170 Q 345 185, 310 200 C 313 165, 317 130, 320 95 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                        <!-- Left & Right Sleeve Hem Stitching -->
+                        <path d="M 43 166 Q 75 180, 107 194" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                        <path d="M 377 166 Q 345 180, 313 194" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                      </g>
+                      <!-- Full Sleeves (Long) -->
+                      <g class="full-sleeves-group" style="display:none;">
+                        <path class="shirt-base left-long-sleeve-path" d="M 100 95 C 80 150, 60 250, 70 420 L 90 420 C 80 280, 100 240, 110 200 C 107 165, 103 130, 100 95 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                        <path class="shirt-base right-long-sleeve-path" d="M 320 95 C 340 150, 360 250, 350 420 L 330 420 C 340 280, 320 240, 310 200 C 313 165, 317 130, 320 95 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                        <!-- Wrist Hem Stitching -->
+                        <path d="M 70 415 L 90 415" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                        <path d="M 350 415 L 330 415" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                      </g>
+                      <!-- Crewneck Collar Band Back -->
+                      <path class="shirt-base collar-base-path" d="M 160 80 C 180 85, 240 85, 260 80 C 257 81, 163 81, 160 80 Z" fill="#ffffff" style="transition: fill 0.3s ease;" />
+                      <path d="M 160 80 C 180 85, 240 85, 260 80 C 257 81, 163 81, 160 80 Z" fill="rgba(0,0,0,0.04)" />
+                      <path d="M 160 80 C 180 85, 240 85, 260 80" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1.5" />
+                      <!-- Bottom Hem Stitching -->
+                      <path d="M 112 502 Q 210 512, 308 502" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                      <path d="M 112 506 Q 210 516, 308 506" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1.2" stroke-dasharray="3,2" />
+                      <!-- Creases -->
+                      <path d="M 115 210 Q 150 220, 175 215" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="3" />
+                      <path d="M 305 210 Q 270 220, 245 215" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="3" />
+                      <!-- Shading overlay -->
+                      <path d="M 160 80 C 140 85, 120 90, 100 95 C 103 130, 107 165, 110 200 C 110 300, 110 400, 110 510 Q 210 520, 310 510 C 310 400, 310 300, 310 200 C 313 165, 317 130, 320 95 C 300 90, 280 85, 260 80 Z" fill="url(#body-shading-admin)" style="mix-blend-mode: multiply; pointer-events: none;" />
+                    </svg>
+                  </div>
+                  <div class="design-canvas-container" style="cursor: default; top:18%; left:30%; width:40%; height:42%;">
+                    <canvas id="admin-canvas-back" style="width: 100%; height: 100%; display: block;"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div style="flex: 1; text-align: left; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">Status:</span>
+            <select id="detail-update-status" class="form-control" style="width: 160px; padding: 0.4rem 0.8rem; font-size: 0.9rem;">
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Completed"
