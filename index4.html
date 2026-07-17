@@ -672,4 +672,182 @@
     <div class="modal-content" style="max-width: 480px;">
       <div class="modal-header">
         <h3>Your Cart</h3>
-        <button class="modal-close" id="btn-close-cart">&times;</button
+        <button class="modal-close" id="btn-close-cart">&times;</button>
+      </div>
+      <div class="modal-body" style="padding-bottom: 0.5rem;">
+        <div class="cart-items-list" id="cart-items-container">
+        </div>
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-val">₹0</span>
+        </div>
+      </div>
+      <div class="modal-footer" style="background:var(--bg-primary);">
+        <button class="btn-secondary btn-sm" id="btn-cart-continue">Continue Shopping</button>
+        <button class="btn-primary btn-sm" id="btn-cart-checkout">Checkout Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="checkout-modal">
+    <div class="modal-backdrop" id="checkout-modal-backdrop"></div>
+    <div class="modal-content" style="max-height: 90vh;">
+      <div class="modal-header">
+        <h3>Complete Your Order</h3>
+        <button class="modal-close" id="btn-close-checkout">&times;</button>
+      </div>
+      <form id="order-form">
+        <div class="modal-body">
+          <div class="order-summary-box" style="padding: 0.8rem 1rem; border-radius: 8px;">
+            <div style="flex:1;">
+              <h4 style="font-size: 0.9rem;">Order Subtotal</h4>
+              <p style="font-size: 0.75rem; color: var(--text-muted);" id="checkout-items-summary">0 items in cart</p>
+            </div>
+            <div class="price-current" id="checkout-price-total" style="font-size: 1.25rem;">₹0</div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-name">Full Name</label>
+            <input type="text" id="cust-name" class="form-control" placeholder="Moksha Sharma" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cust-email">Email Address</label>
+              <input type="email" id="cust-email" class="form-control" placeholder="name@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="cust-phone">Phone Number</label>
+              <input type="tel" id="cust-phone" class="form-control" placeholder="98765 43210" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-address">Shipping Address Line 1</label>
+            <input type="text" id="cust-address" class="form-control" placeholder="Flat, House no., Building" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-address2">Shipping Address Line 2</label>
+            <input type="text" id="cust-address2" class="form-control" placeholder="Street, Area, Landmark" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cust-postal">
+                Postal Pincode
+                <span id="pincode-loader-container"></span>
+              </label>
+              <input type="text" id="cust-postal" class="form-control" placeholder="E.g. 793001" maxlength="6" required>
+            </div>
+            <div class="form-group">
+              <label for="cust-city">District / City</label>
+              <input type="text" id="cust-city" class="form-control" placeholder="E.g. East Khasi Hills" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-state">State</label>
+            <select id="cust-state" class="form-control" required>
+              <option value="">Select State</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+              <option value="Assam">Assam</option>
+              <option value="Bihar">Bihar</option>
+              <option value="Chhattisgarh">Chhattisgarh</option>
+              <option value="Goa">Goa</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Himachal Pradesh">Himachal Pradesh</option>
+              <option value="Jharkhand">Jharkhand</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Manipur">Manipur</option>
+              <option value="Meghalaya">Meghalaya</option>
+              <option value="Mizoram">Mizoram</option>
+              <option value="Nagaland">Nagaland</option>
+              <option value="Odisha">Odisha</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Sikkim">Sikkim</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Tripura">Tripura</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+              <option value="Ladakh">Ladakh</option>
+              <option value="Puducherry">Puducherry</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label style="font-weight: 700; margin-bottom: 0.3rem; display: block;">Select Payment Mode</label>
+            <div class="payment-method-picker" style="display: flex; gap: 0.5rem;">
+              <label class="payment-option active"
+                style="flex: 1; border: 1px solid var(--primary); padding: 0.6rem; border-radius: 8px; text-align: center; cursor: pointer; font-size: 0.85rem; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; gap: 0.3rem;">
+                <input type="radio" name="payment-method" value="COD" checked style="accent-color: var(--primary);"> COD
+              </label>
+              <label class="payment-option"
+                style="flex: 1; border: 1px solid var(--border-color); padding: 0.6rem; border-radius: 8px; text-align: center; cursor: pointer; font-size: 0.85rem; font-weight: 700; background: var(--bg-secondary); color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 0.3rem;">
+                <input type="radio" name="payment-method" value="Prepaid" style="accent-color: var(--primary);"> Prepaid
+              </label>
+              <label class="payment-option"
+                style="flex: 1; border: 1px solid var(--border-color); padding: 0.6rem; border-radius: 8px; text-align: center; cursor: pointer; font-size: 0.85rem; font-weight: 700; background: var(--bg-secondary); color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 0.3rem;">
+                <input type="radio" name="payment-method" value="Partial" style="accent-color: var(--primary);"> Partial
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-notes">Special Instructions (Optional)</label>
+            <input type="text" id="cust-notes" class="form-control"
+              placeholder="Print instructions, delivery details...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary btn-sm" id="btn-cancel-checkout">Cancel</button>
+          <button type="submit" class="btn-primary btn-sm">Confirm & Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">SENNOVAR<span>.shop</span></a>
+        <p>Homegrown in Shillong. Premium streetwear crafted for people who wear their identity. Shillong weather
+          changing 5 times a day, but the outfit still has to hit.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="#catalog">Collection</a>
+        <a href="#customize">Custom Design</a>
+        <a href="#story">Our Story</a>
+      </div>
+      <div class="footer-links">
+        <h4>Connect</h4>
+        <a href="https://www.instagram.com/sennovar.shop/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:sennovar.shop@gmail.com">Email Us</a>
+        <a href="admin.html">Admin Portal</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Sennovar. All rights reserved. Homegrown in Shillong, Meghalaya.
+      <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">built with love by Moksh :D</div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
